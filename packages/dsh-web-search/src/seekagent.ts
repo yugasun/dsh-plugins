@@ -1,12 +1,12 @@
 import {
   SearchAbortedError,
-  SearchSuite,
-  SearchSuiteError,
+  SeekAgent,
+  SeekAgentError,
   type FetchRequest,
   type ProviderConfigMap,
   type ProviderSearchRequest,
   type SearchResponse,
-} from 'searchsuite'
+} from '@seekagent/sdk'
 import type { WebFetchProvider, WebFetchRequest, WebFetchResult, WebSearchProvider, WebSearchRequest, WebSearchResult, WebSearchSource } from '@deepseek-ai/dsh-web'
 import { doubaoBaseUrlOf, baiduSearchModeOf, doubaoSearchModeOf, type Config } from './config.ts'
 import { abortSearch, providerFailed, requireHttpUrl } from './errors.ts'
@@ -154,7 +154,7 @@ function requestFor(
   }
 }
 
-export class SearchSuiteSearchProvider implements WebSearchProvider {
+export class SeekAgentSearchProvider implements WebSearchProvider {
   readonly id: ProviderId
 
   constructor(
@@ -173,19 +173,19 @@ export class SearchSuiteSearchProvider implements WebSearchProvider {
     const { config, secrets } = this.resolve()
     const searchRequest = requestFor(this.id, config, request, signal)
     try {
-      const response = await new SearchSuite({ providers: providerConfig(config, secrets) }).search(searchRequest)
+      const response = await new SeekAgent({ providers: providerConfig(config, secrets) }).search(searchRequest)
       return mapResponse(response, this.id, config, request.maxResults)
     } catch (error: unknown) {
       if (error instanceof SearchAbortedError || signal?.aborted) {
         abortSearch(this.id, error)
       }
-      const message = error instanceof SearchSuiteError ? error.message : 'request failed'
+      const message = error instanceof SeekAgentError ? error.message : 'request failed'
       providerFailed(`${this.id} search failed: ${message}`, error)
     }
   }
 }
 
-export class SearchSuiteFetchProvider implements WebFetchProvider {
+export class SeekAgentFetchProvider implements WebFetchProvider {
   readonly id: FetchProviderId
 
   constructor(
@@ -216,7 +216,7 @@ export class SearchSuiteFetchProvider implements WebFetchProvider {
       }
 
     try {
-      const result = await new SearchSuite({ providers: providerConfig(config, secrets) }).fetch({
+      const result = await new SeekAgent({ providers: providerConfig(config, secrets) }).fetch({
         ...fetchRequest,
         ...(signal === undefined ? {} : { signal }),
       })
@@ -230,7 +230,7 @@ export class SearchSuiteFetchProvider implements WebFetchProvider {
       if (error instanceof SearchAbortedError || signal?.aborted) {
         abortSearch(`${this.id} fetch`, error)
       }
-      const message = error instanceof SearchSuiteError ? error.message : 'request failed'
+      const message = error instanceof SeekAgentError ? error.message : 'request failed'
       providerFailed(`${this.id} fetch failed: ${message}`, error)
     }
   }

@@ -82,7 +82,7 @@
     "@deepseek-ai/schemastery": { "optional": true }
   },
   "dependencies": {
-    "searchsuite": "^0.3.0"
+    "@seekagent/sdk": "^0.6.0"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "~4.0.5",

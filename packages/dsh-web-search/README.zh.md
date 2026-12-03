@@ -6,6 +6,8 @@
 
 兼容 DeepSeek Harness **0.2.1-rc.5**，要求 Node.js **24+**。
 
+Provider 请求通过 [SeekAgent](https://github.com/yugasun/SeekAgent)（`@seekagent/sdk`）执行。现有 Provider 设置、API Key 和 DSH 工具接口保持不变，无需单独安装 SeekAgent CLI。
+
 [English](README.md)
 
 > 安装插件会在 Harness 进程内以你的权限运行第三方代码。安装前请阅读源码。
