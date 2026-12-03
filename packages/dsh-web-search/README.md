@@ -6,6 +6,8 @@ Multi-provider **web search** for [DeepSeek Harness](https://github.com/deepseek
 
 Compatible with DeepSeek Harness **0.2.1-rc.5** and Node.js **24+**.
 
+Provider requests use [SeekAgent](https://github.com/yugasun/SeekAgent) (`@seekagent/sdk`). Existing provider settings, API keys, and the DSH tool interfaces remain unchanged; no separate SeekAgent CLI installation is required.
+
 [中文文档](README.zh.md)
 
 > Installing a plugin runs third-party code in the harness process with your permissions. Review the source before you install.

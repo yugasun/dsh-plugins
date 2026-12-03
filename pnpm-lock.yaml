@@ -14,9 +14,9 @@ importers:
 
   packages/dsh-web-search:
     dependencies:
-      searchsuite:
-        specifier: ^0.3.0
-        version: 0.3.0
+      '@seekagent/sdk':
+        specifier: ^0.6.0
+        version: 0.6.0
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: ~4.0.5
@@ -682,6 +682,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@seekagent/sdk@0.6.0':
+    resolution: {integrity: sha512-wXRwSDpUlyqtWUHmdf8x2Nd8f0yUJs2EhEjNXNOf1YMX8gmPIWcrHwZRiutf8djgnm+pY9OwWt2UOBg9q9OOjQ==}
+    engines: {node: '>=24'}
+
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
@@ -1168,10 +1172,6 @@ packages:
     resolution: {integrity: sha512-RXOqwaPsBGjMNMa4sQjDjHieHEZDFoj/Rdr46l2MU5DfEs16wHJPC2RPTPHWhNl+M3aI472LLqFkFKut4SblOg==}
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
-
-  searchsuite@0.3.0:
-    resolution: {integrity: sha512-5FYKl+jcmSlquqFPQll5eq8b5QvmwgghLltt1PkanDvcKWFLGK5/dnlF5k8icjN6njCDzkeZk4iwGH8KMar3UQ==}
-    engines: {node: '>=24'}
 
   semver@7.8.5:
     resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
@@ -1866,6 +1866,8 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.62.4':
     optional: true
 
+  '@seekagent/sdk@0.6.0': {}
+
   '@standard-schema/spec@1.1.0': {}
 
   '@types/chai@5.2.3':
@@ -2304,8 +2306,6 @@ snapshots:
       '@rollup/rollup-win32-x64-gnu': 4.62.4
       '@rollup/rollup-win32-x64-msvc': 4.62.4
       fsevents: 2.3.3
-
-  searchsuite@0.3.0: {}
 
   semver@7.8.5: {}
 

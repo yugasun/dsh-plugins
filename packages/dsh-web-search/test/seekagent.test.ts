@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { WebFetchProvider as SearchSuiteWebFetchProvider } from 'searchsuite'
+import type { WebFetchProvider as SeekAgentWebFetchProvider } from '@seekagent/sdk'
 import { DEFAULT_CONFIG, type Config } from '../src/config.ts'
-import { SearchSuiteFetchProvider, SearchSuiteSearchProvider } from '../src/searchsuite.ts'
+import { SeekAgentFetchProvider, SeekAgentSearchProvider } from '../src/seekagent.ts'
 
 const secrets = {
   baiduApiKey: '',
@@ -20,21 +20,21 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('SearchSuiteSearchProvider', () => {
-  it('keeps existing page fetch providers compatible with SearchSuite', () => {
+describe('SeekAgentSearchProvider', () => {
+  it('keeps existing page fetch providers compatible with SeekAgent', () => {
     const resolve = () => ({
       config: DEFAULT_CONFIG,
       secrets,
     })
-    const providers: SearchSuiteWebFetchProvider[] = [
-      new SearchSuiteFetchProvider('tavily', resolve),
-      new SearchSuiteFetchProvider('exa', resolve),
+    const providers: SeekAgentWebFetchProvider[] = [
+      new SeekAgentFetchProvider('tavily', resolve),
+      new SeekAgentFetchProvider('exa', resolve),
     ]
 
     expect(providers.map((provider) => provider.id)).toEqual(['tavily', 'exa'])
   })
 
-  it('maps SearchSuite Tavily responses to DSH search results', async () => {
+  it('maps SeekAgent Tavily responses to DSH search results', async () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({
       answer: 'A concise answer',
       results: [{
@@ -46,7 +46,7 @@ describe('SearchSuiteSearchProvider', () => {
     }), { status: 200, headers: { 'content-type': 'application/json' } }))
     vi.stubGlobal('fetch', fetchMock)
 
-    const provider = new SearchSuiteSearchProvider('tavily', () => ({
+    const provider = new SeekAgentSearchProvider('tavily', () => ({
       config: { ...DEFAULT_CONFIG, searchProvider: 'tavily', tavilyApiKey: secrets.tavilyApiKey },
       secrets,
     }))
@@ -72,13 +72,13 @@ describe('SearchSuiteSearchProvider', () => {
     })
   })
 
-  it('passes Serper locale options through SearchSuite', async () => {
+  it('passes Serper locale options through SeekAgent', async () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({
       organic: [{ link: 'https://example.com', title: 'Example' }],
     }), { status: 200, headers: { 'content-type': 'application/json' } }))
     vi.stubGlobal('fetch', fetchMock)
 
-    const provider = new SearchSuiteSearchProvider('serper', () => ({
+    const provider = new SeekAgentSearchProvider('serper', () => ({
       config: {
         ...DEFAULT_CONFIG,
         searchProvider: 'serper',
@@ -133,7 +133,7 @@ describe('SearchSuiteSearchProvider', () => {
       }))
       vi.stubGlobal('fetch', fetchMock)
 
-      await new SearchSuiteSearchProvider(entry.id, () => ({
+      await new SeekAgentSearchProvider(entry.id, () => ({
         config: entry.config,
         secrets: entry.secrets,
       })).search({ query: 'provider mode' })
@@ -151,7 +151,7 @@ describe('SearchSuiteSearchProvider', () => {
     const controller = new AbortController()
     controller.abort()
 
-    const provider = new SearchSuiteSearchProvider('tavily', () => ({
+    const provider = new SeekAgentSearchProvider('tavily', () => ({
       config: { ...DEFAULT_CONFIG, searchProvider: 'tavily', tavilyApiKey: secrets.tavilyApiKey },
       secrets,
     }))
@@ -163,14 +163,14 @@ describe('SearchSuiteSearchProvider', () => {
   })
 })
 
-describe('SearchSuite page fetch adapters', () => {
-  it('routes Tavily content fetching through SearchSuite', async () => {
+describe('SeekAgent page fetch adapters', () => {
+  it('routes Tavily content fetching through SeekAgent', async () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({
       results: [{ url: 'https://example.com/article', raw_content: '  page body  ' }],
     }), { status: 200, headers: { 'content-type': 'application/json' } }))
     vi.stubGlobal('fetch', fetchMock)
 
-    const provider = new SearchSuiteFetchProvider('tavily', () => ({
+    const provider = new SeekAgentFetchProvider('tavily', () => ({
       config: { ...DEFAULT_CONFIG, tavilyApiKey: secrets.tavilyApiKey, searchProvider: 'tavily' },
       secrets,
     }))
@@ -191,13 +191,13 @@ describe('SearchSuite page fetch adapters', () => {
     })
   })
 
-  it('preserves Tavily no-content responses from SearchSuite', async () => {
+  it('preserves Tavily no-content responses from SeekAgent', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
       results: [],
       failed_results: [{ url: 'https://example.com/gone', error: 'not extractable' }],
     }), { status: 200, headers: { 'content-type': 'application/json' } })))
 
-    const provider = new SearchSuiteFetchProvider('tavily', () => ({
+    const provider = new SeekAgentFetchProvider('tavily', () => ({
       config: { ...DEFAULT_CONFIG, tavilyApiKey: secrets.tavilyApiKey, searchProvider: 'tavily' },
       secrets,
     }))
@@ -211,13 +211,13 @@ describe('SearchSuite page fetch adapters', () => {
     })
   })
 
-  it('maps Exa content options through SearchSuite', async () => {
+  it('maps Exa content options through SeekAgent', async () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({
       results: [{ url: 'https://example.com/article', text: 'page body' }],
     }), { status: 200, headers: { 'content-type': 'application/json' } }))
     vi.stubGlobal('fetch', fetchMock)
 
-    const provider = new SearchSuiteFetchProvider('exa', () => ({
+    const provider = new SeekAgentFetchProvider('exa', () => ({
       config: config({ exaApiKey: 'exa-test-key', searchProvider: 'exa' }),
       secrets: { ...secrets, tavilyApiKey: '', exaApiKey: 'exa-test-key' },
     }))
@@ -238,7 +238,7 @@ describe('SearchSuite page fetch adapters', () => {
     const controller = new AbortController()
     controller.abort()
 
-    const provider = new SearchSuiteFetchProvider('exa', () => ({
+    const provider = new SeekAgentFetchProvider('exa', () => ({
       config: { ...DEFAULT_CONFIG, exaApiKey: 'exa-test-key', searchProvider: 'exa' },
       secrets: { ...secrets, tavilyApiKey: '', exaApiKey: 'exa-test-key' },
     }))
@@ -250,7 +250,7 @@ describe('SearchSuite page fetch adapters', () => {
   })
 
   it('preserves invalid URL errors at the DSH seam', async () => {
-    const provider = new SearchSuiteFetchProvider('tavily', () => ({
+    const provider = new SeekAgentFetchProvider('tavily', () => ({
       config: { ...DEFAULT_CONFIG, tavilyApiKey: secrets.tavilyApiKey, searchProvider: 'tavily' },
       secrets,
     }))
@@ -260,12 +260,12 @@ describe('SearchSuite page fetch adapters', () => {
     })
   })
 
-  it('maps SearchSuite provider failures to the DSH provider error', async () => {
+  it('maps SeekAgent provider failures to the DSH provider error', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(
       JSON.stringify({ message: 'Invalid API key' }),
       { status: 401, headers: { 'content-type': 'application/json' } },
     )))
-    const provider = new SearchSuiteSearchProvider('tavily', () => ({
+    const provider = new SeekAgentSearchProvider('tavily', () => ({
       config: { ...DEFAULT_CONFIG, tavilyApiKey: secrets.tavilyApiKey, searchProvider: 'tavily' },
       secrets,
     }))

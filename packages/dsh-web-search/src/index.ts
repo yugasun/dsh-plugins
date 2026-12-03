@@ -8,7 +8,7 @@ import { readHttpJson, requestMethod, type IncomingHttp } from './http-body.ts'
 import { parseProbeProvider, probeProvider } from './probe.ts'
 import { PluginFetchProvider, PluginSearchProvider } from './provider.ts'
 import { mergeSecrets, pinWebSeams, pluginStatus, resolveSecrets, selectActive, type ResolvedSecrets } from './select.ts'
-import { SearchSuiteFetchProvider, SearchSuiteSearchProvider } from './searchsuite.ts'
+import { SeekAgentFetchProvider, SeekAgentSearchProvider } from './seekagent.ts'
 
 export const name = 'dsh-web-search'
 export const inject = ['web', 'settings']
@@ -42,12 +42,12 @@ export function apply(ctx: Context, config: Volatile<Config>): void {
   pinSeam()
 
   const backends = {
-    baidu: new SearchSuiteSearchProvider('baidu', resolve),
-    doubao: new SearchSuiteSearchProvider('doubao', resolve),
-    tavily: new SearchSuiteSearchProvider('tavily', resolve),
-    exa: new SearchSuiteSearchProvider('exa', resolve),
-    serper: new SearchSuiteSearchProvider('serper', resolve),
-    anysearch: new SearchSuiteSearchProvider('anysearch', resolve),
+    baidu: new SeekAgentSearchProvider('baidu', resolve),
+    doubao: new SeekAgentSearchProvider('doubao', resolve),
+    tavily: new SeekAgentSearchProvider('tavily', resolve),
+    exa: new SeekAgentSearchProvider('exa', resolve),
+    serper: new SeekAgentSearchProvider('serper', resolve),
+    anysearch: new SeekAgentSearchProvider('anysearch', resolve),
   }
 
   host.web.registerSearchProvider(new PluginSearchProvider(
@@ -58,8 +58,8 @@ export function apply(ctx: Context, config: Volatile<Config>): void {
   ))
   host.web.registerFetchProvider(new PluginFetchProvider(
     {
-      tavily: new SearchSuiteFetchProvider('tavily', resolve),
-      exa: new SearchSuiteFetchProvider('exa', resolve),
+      tavily: new SeekAgentFetchProvider('tavily', resolve),
+      exa: new SeekAgentFetchProvider('exa', resolve),
     },
     resolve,
     refreshOverlay,
