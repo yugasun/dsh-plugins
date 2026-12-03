@@ -1,6 +1,6 @@
 {
   "name": "@yugasun/dsh-web-search",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Multi-provider web search for DeepSeek Harness: Baidu, Doubao, Tavily, Exa, Serper, and AnySearch backends for ctx.web.",
   "license": "MIT",
   "author": "yugasun",
